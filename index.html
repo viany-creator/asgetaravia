@@ -1,0 +1,1507 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ASGETARAVIA — Digital & Technology Studio. Pengembangan teknologi, produk digital, pendidikan, pelatihan, dan konsultasi teknologi informasi. Pelatihan in-house keamanan siber, AI produktivitas, fiber optic, administrasi jaringan, serta jasa pembuatan e-learning dan modul ajar di Samarinda.">
+<title>ASGETARAVIA — Digital & Technology Studio</title>
+<style>
+:root{
+  --bg:#f1f5f9; --surface:#fff; --surface-alt:#f8fafc; --border:#e2e8f0;
+  --text:#0f172a; --muted:#475569;
+  --primary:#0f766e; --primary-hover:#115e59; --primary-soft:#ccfbf1;
+  --accent:#2563eb;
+  --success:#15803d; --success-soft:#dcfce7;
+  --warning:#b45309; --warning-soft:#fef3c7;
+  --danger:#b91c1c; --danger-soft:#fee2e2;
+  --navy:#08172F; --blue:#1677FF; --cyan:#20C5E8; --gold:#D5A84C;
+  --radius:12px;
+  --shadow:0 1px 3px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.04);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+body.sidebar-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.container{width:min(1100px,100% - 32px);margin:auto}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:80;height:60px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center}
+.topbar-inner{width:min(1100px,100% - 32px);margin:auto;display:flex;align-items:center;gap:14px}
+.topbar a{position:relative;z-index:1}
+.menu-btn{background:none;border:0;width:40px;height:40px;border-radius:9px;display:grid;place-items:center;color:var(--text);padding:0;font-size:0;position:relative;flex:none}
+.menu-btn:hover{background:var(--surface-alt)}
+.menu-btn span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;margin:3px 0;transition:transform .22s,opacity .22s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.02em;cursor:pointer}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;overflow:hidden}
+.brand-mark svg{width:100%;height:100%;display:block}
+.brand small{display:block;font-size:9.5px;color:var(--muted);font-weight:600;letter-spacing:.1em}
+.topnav{margin-left:auto;display:flex;gap:18px;align-items:center}
+.topnav a{font-size:13px;font-weight:600;color:var(--muted);padding:6px 2px}
+.topnav a:hover{color:var(--primary)}
+.topnav .silang{color:var(--accent);font-size:12px}
+.topnav .silang:hover{color:var(--primary)}
+
+/* SIDEBAR */
+.sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);transform:translateX(-100%);transition:transform .22s ease;z-index:95;overflow-y:auto;display:flex;flex-direction:column}
+.sidebar.open{transform:none;box-shadow:8px 0 24px rgba(15,23,42,.12)}
+.sidebar-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex:none}
+.sidebar-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.sidebar-brand-mark{width:30px;height:30px;border-radius:8px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;overflow:hidden;flex:none}
+.sidebar-brand-mark svg{width:100%;height:100%;display:block}
+.sidebar-brand small{display:block;font-size:9px;color:var(--muted);font-weight:600;letter-spacing:.1em}
+.sidebar-close{margin-left:auto;background:none;border:0;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--muted);font-size:16px;padding:0}
+.sidebar-close:hover{background:var(--surface-alt);color:var(--text)}
+.sidebar-section-label{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;padding:16px 18px 6px}
+.sidebar-nav{display:grid;gap:2px;padding:0 10px}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.sidebar-nav a:hover{background:var(--surface-alt);color:var(--primary)}
+.sidebar-nav a.active{background:var(--primary-soft);color:var(--primary)}
+.sidebar-nav a .sico{width:20px;height:20px;display:grid;place-items:center;font-size:15px;flex:none}
+.sidebar-nav a .sbadge{margin-left:auto;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--surface-alt);color:var(--muted);border:1px solid var(--border);text-transform:uppercase;letter-spacing:.04em}
+.sidebar-nav a.active .sbadge{background:#fff;color:var(--primary);border-color:transparent}
+.sidebar-divider{height:1px;background:var(--border);margin:12px 18px}
+.sidebar-foot{margin-top:auto;padding:16px 18px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted);line-height:1.6;flex:none}
+.sidebar-foot b{color:var(--text)}
+
+.overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:90}
+.overlay.open{display:block}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0f766e 0%,#115e59 100%);color:#fff;padding:60px 0 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-100px;top:-100px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero-inner{position:relative;z-index:1}
+.hero .eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#99f6e4;margin-bottom:12px}
+.hero h1{font-size:clamp(28px,4.5vw,42px);line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#99f6e4}
+.hero p{max-width:600px;font-size:15px;color:#ccfbf1;margin:0 0 24px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.hero-tags span{font-size:11px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:10px;font-size:13px;font-weight:700;border:0;transition:.18s;cursor:pointer}
+.btn-primary{background:#fff;color:var(--primary)}
+.btn-primary:hover{background:#f0fdfa}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-solid{background:var(--primary);color:#fff}
+.btn-solid:hover{background:var(--primary-hover)}
+.btn-outline{background:var(--surface);color:var(--primary);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--primary)}
+
+/* SECTION */
+.section{padding:56px 0}
+.section-head{margin-bottom:28px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;letter-spacing:-.02em}
+.section-head p{margin:0;font-size:13.5px;color:var(--muted);max-width:560px}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);margin-bottom:8px}
+
+/* IDENTITAS */
+.ident-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.ident-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.ident-card h3{margin:0 0 14px;font-size:17px}
+.ident-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.ident-table tr{border-bottom:1px solid var(--border)}
+.ident-table tr:last-child{border-bottom:0}
+.ident-table td{padding:10px 0;vertical-align:top}
+.ident-table td:first-child{width:40%;font-weight:700;color:var(--text);padding-right:12px}
+.ident-table td:last-child{color:var(--muted)}
+
+.filo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filo-item{border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--surface-alt)}
+.filo-code{font-size:20px;font-weight:800;color:var(--primary);line-height:1;margin-bottom:6px;letter-spacing:.02em}
+.filo-item b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text);margin-bottom:4px}
+.filo-item span{font-size:11.5px;color:var(--muted);display:block;line-height:1.5}
+.filo-meaning{margin-top:14px;padding:14px 16px;border-left:3px solid var(--gold);background:#fffaf0;border-radius:8px;font-size:12px;color:#6b5a2a;line-height:1.6}
+.filo-meaning b{color:var(--text)}
+
+/* VISI MISI */
+.vm-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.vm-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.vm-card h3{margin:0 0 12px;font-size:17px}
+.vm-card.vision{background:linear-gradient(135deg,var(--primary),var(--primary-hover));color:#fff;border-color:transparent;text-align:center;padding:30px 26px}
+.vm-card.vision h3{color:#fff}
+.vm-card.vision p{color:#ccfbf1;font-size:14px;margin:0;line-height:1.7}
+.vm-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vm-list li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.vm-list .num{width:24px;height:24px;border-radius:7px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:11px;flex:none}
+
+/* PILAR */
+.pilar-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pilar-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.pilar-num{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.08em;margin-bottom:10px}
+.pilar-ico{width:38px;height:38px;border-radius:10px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:18px;margin-bottom:10px}
+.pilar-item h3{font-size:12.5px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
+.pilar-item p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.5}
+
+/* PORTOFOLIO */
+.porto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.porto-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.porto-ico{width:38px;height:38px;border-radius:10px;background:#e0f2fe;color:#0369a1;display:grid;place-items:center;font-size:18px;margin-bottom:10px}
+.porto-item h3{font-size:13.5px;margin:0 0 4px}
+.porto-item p{font-size:11.5px;color:var(--muted);margin:0 0 10px;flex:1}
+.porto-pillar{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--surface-alt);color:var(--muted);border:1px solid var(--border);align-self:flex-start}
+.porto-link{font-size:11px;font-weight:700;color:var(--primary);margin-top:8px;align-self:flex-start}
+.porto-link:hover{text-decoration:underline}
+
+/* PACKAGES */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:.18s;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 4px 14px rgba(15,23,42,.08);transform:translateY(-2px)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.card-ico{width:42px;height:42px;border-radius:11px;background:#e0f2fe;color:#0369a1;display:grid;place-items:center;font-size:19px;flex:none}
+.card h3{font-size:15.5px;margin:0 0 6px;letter-spacing:-.01em}
+.card p{font-size:12.5px;color:var(--muted);margin:0 0 14px;flex:1}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.card-tags span{font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--surface-alt);color:var(--muted);border:1px solid var(--border)}
+.card-actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.card-actions .btn{padding:9px 14px;font-size:12px;flex:1;justify-content:center}
+
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge-ready{background:var(--success-soft);color:var(--success)}
+.badge-hot{background:var(--danger-soft);color:var(--danger)}
+
+.price{font-size:15px;font-weight:800;color:var(--primary);margin:0 0 10px;line-height:1.3}
+.price small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px}
+
+.note{padding:14px 16px;border-radius:10px;background:var(--warning-soft);border:1px solid #fde68a;color:#78350f;font-size:12.5px;margin-top:20px}
+.note.good{background:var(--primary-soft);border-color:#99f6e4;color:#115e59}
+
+/* LAYANAN JASA */
+.jasa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.jasa-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.jasa-ico{width:40px;height:40px;border-radius:10px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:19px;margin-bottom:10px}
+.jasa-item h3{font-size:13.5px;margin:0 0 6px;letter-spacing:-.01em}
+.jasa-item p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.55}
+.jasa-note{font-size:11px;color:var(--muted);margin-top:10px;font-style:italic}
+
+.jasa-preview{margin-top:26px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.jasa-preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.jasa-preview-head h3{margin:0;font-size:16px}
+.jasa-preview-head span{font-size:11.5px;color:var(--muted)}
+.modul-prev{background:#f4f6f9;border-radius:10px;padding:14px;border:1px solid #e2e8f0}
+.modul-prev-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.modul-prev-tag{font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;background:#0f2544;color:#f5b700;letter-spacing:.03em}
+.modul-prev-tag.soft{background:#fff;color:#64748b;border:1px solid #e2e8f0}
+.modul-prev-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:10px}
+.modul-prev-card:last-child{margin-bottom:0}
+.modul-prev-header{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.modul-prev-num{min-width:32px;height:32px;border-radius:8px;background:#0f2544;color:#f5b700;font-weight:800;font-size:12px;display:grid;place-items:center;flex:none}
+.modul-prev-title{font-size:13px;font-weight:700;color:#0f2544;line-height:1.3}
+.modul-prev-body{padding:12px 14px;border-top:1px solid #e2e8f0}
+.modul-prev-body p{font-size:11.5px;color:#64748b;margin:0 0 8px;line-height:1.5}
+.modul-prev-cmd{background:#0f172a;color:#38bdf8;border-radius:8px;padding:8px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;overflow-x:auto;margin-bottom:6px}
+.modul-prev-desc{font-size:10.5px;color:#94a3b8}
+.jasa-preview-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.jasa-preview-foot .btn{flex:1;justify-content:center;min-width:160px}
+
+.jasa-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.jasa-step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.jasa-step-num{font-size:22px;font-weight:800;color:var(--primary);line-height:1;margin-bottom:8px}
+.jasa-step b{display:block;font-size:12.5px;margin-bottom:4px}
+.jasa-step span{font-size:11px;color:var(--muted);line-height:1.5;display:block}
+
+.jasa-cta{margin-top:22px;background:linear-gradient(135deg,var(--primary),var(--primary-hover));color:#fff;border-radius:var(--radius);padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.jasa-cta-txt b{display:block;font-size:14.5px;margin-bottom:4px}
+.jasa-cta-txt span{font-size:12px;color:#ccfbf1;display:block;line-height:1.5}
+.jasa-cta .btn{flex:none}
+
+/* TARGET */
+.target-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.target-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);text-align:center}
+.target-ico{width:40px;height:40px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:18px;margin:0 auto 10px}
+.target-item b{display:block;font-size:12.5px;margin-bottom:4px}
+.target-item span{font-size:11px;color:var(--muted);line-height:1.45;display:block}
+
+/* SILANG */
+.silang-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.silang-card{display:flex;align-items:center;gap:14px;padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);transition:.18s}
+.silang-card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 4px 14px rgba(15,23,42,.08)}
+.silang-ico{width:40px;height:40px;border-radius:10px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:18px;flex:none}
+.silang-card b{display:block;font-size:13.5px;margin-bottom:2px}
+.silang-card span{font-size:11.5px;color:var(--muted);display:block}
+.silang-card .arrow{margin-left:auto;color:var(--primary);font-weight:800}
+
+/* FORM */
+.form-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.form-card h3{margin:0 0 6px;font-size:16px}
+.form-card p.lead{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font:inherit;font-size:13px;background:var(--surface);transition:.15s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.field textarea{min-height:90px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.form-actions .btn{flex:1;justify-content:center;min-width:160px}
+.form-msg{font-size:12px;color:var(--success);margin-top:10px;display:none}
+.form-msg.show{display:block}
+.contact-list{display:grid;gap:10px;margin-top:14px}
+.contact-list a{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--border);border-radius:10px;font-size:13px;font-weight:600;background:var(--surface);transition:.15s}
+.contact-list a:hover{border-color:var(--primary);color:var(--primary);background:var(--surface-alt)}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:100;padding:20px;align-items:flex-start;justify-content:center;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:16px;max-width:640px;width:100%;box-shadow:0 20px 50px rgba(15,23,42,.25);margin:40px 0;overflow:hidden;animation:modalIn .2s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.modal-head{padding:22px 24px 16px;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:flex-start}
+.modal-head .card-ico{width:48px;height:48px;font-size:22px}
+.modal-head h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+.modal-head .modal-sub{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.modal-close{margin-left:auto;background:none;border:0;font-size:22px;color:var(--muted);padding:4px 8px;border-radius:8px;line-height:1}
+.modal-close:hover{background:var(--surface-alt);color:var(--text)}
+.modal-body{padding:20px 24px}
+.modal-body p{font-size:13.5px;color:var(--muted);margin:0 0 16px}
+.modal-body h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin:18px 0 8px;font-weight:700}
+.modal-body ul{margin:0 0 4px;padding-left:18px;font-size:13px;color:var(--text);display:grid;gap:6px}
+.modal-body ul li::marker{color:var(--primary)}
+.modal-note{font-size:12px;padding:12px 14px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border);color:var(--muted);margin-top:14px;line-height:1.6}
+.modal-note.warn{background:var(--warning-soft);border-color:#fde68a;color:#78350f}
+.modal-price{background:var(--primary-soft);border:1px solid #99f6e4;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.modal-price b{display:block;font-size:16px;color:var(--primary);line-height:1.3}
+.modal-price span{font-size:11.5px;color:#115e59;font-weight:600}
+.modal-table{display:grid;font-size:12.5px;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:8px}
+.modal-row{display:grid;grid-template-columns:140px 1fr}
+.modal-row b{color:var(--text);font-weight:700;padding:10px 12px;background:var(--surface-alt);border-bottom:1px solid var(--border);font-size:11.5px;line-height:1.4}
+.modal-row span{color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--border);line-height:1.5}
+.modal-row:last-child b,.modal-row:last-child span{border-bottom:0}
+.modal-foot{padding:16px 24px 22px;display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--border)}
+.modal-foot .btn{flex:1;justify-content:center;min-width:140px}
+
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:28px 0;margin-top:20px}
+.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap}
+.footer-links a:hover{color:var(--primary)}
+
+@media(max-width:900px){
+  .ident-grid,.vm-grid,.form-wrap{grid-template-columns:1fr}
+  .pilar-grid{grid-template-columns:repeat(3,1fr)}
+  .porto-grid{grid-template-columns:repeat(2,1fr)}
+  .target-grid{grid-template-columns:repeat(3,1fr)}
+  .silang-grid{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .jasa-grid{grid-template-columns:repeat(2,1fr)}
+  .jasa-steps{grid-template-columns:repeat(2,1fr)}
+  .topnav .silang{display:none}
+}
+@media(max-width:720px){
+  .topnav{display:none}
+  .menu-btn{display:grid}
+}
+@media(max-width:640px){
+  .topbar{height:auto;padding:10px 0}
+  .topbar-inner{flex-wrap:wrap;gap:8px 14px}
+  .brand{flex-basis:100%}
+  .grid-2,.porto-grid{grid-template-columns:1fr}
+  .pilar-grid,.target-grid{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+  .modal-head{flex-wrap:wrap}
+  .modal-close{margin-left:auto}
+}
+@media(max-width:560px){
+  .jasa-grid,.jasa-steps{grid-template-columns:1fr}
+  .jasa-cta{flex-direction:column;text-align:center}
+  .jasa-cta .btn{width:100%}
+}
+@media(max-width:480px){
+  .modal-row{grid-template-columns:1fr}
+  .modal-row b{border-bottom:0;padding-bottom:4px}
+}
+@media(max-width:420px){
+  .pilar-grid,.target-grid,.filo-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Emblem ASGETARAVIA -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="agGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#115e59"/>
+    </linearGradient>
+  </defs>
+  <symbol id="ag-emblem" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="26" fill="url(#agGrad)"/>
+    <path d="M60 22 L98 94 H78 L60 56 L42 94 H22 Z" fill="#ffffff"/>
+    <path d="M32 80 H44 L52 66" fill="none" stroke="#99f6e4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="52" cy="66" r="4" fill="#ffffff" stroke="#20C5E8" stroke-width="2"/>
+    <path d="M18 96 C42 106 82 86 102 50" fill="none" stroke="#D5A84C" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- ===== SIDEBAR KIRI ===== -->
+<aside class="sidebar" id="sidebar" aria-label="Menu navigasi">
+  <div class="sidebar-head">
+    <div class="sidebar-brand">
+      <span class="sidebar-brand-mark">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ag-emblem"/></svg>
+      </span>
+      <span>ASGETARAVIA<small>DIGITAL &amp; TECH STUDIO</small></span>
+    </div>
+    <button class="sidebar-close" id="sidebarClose" aria-label="Tutup menu" type="button">✕</button>
+  </div>
+
+  <div class="sidebar-section-label">Menu</div>
+  <nav class="sidebar-nav" id="sidebarMainNav">
+    <a href="#beranda" data-scroll="beranda" data-nav="beranda" class="active">
+      <span class="sico">🏠</span> Beranda
+    </a>
+    <a href="#tentang" data-scroll="tentang" data-nav="tentang">
+      <span class="sico">🪪</span> Identitas Brand
+    </a>
+    <a href="#visi" data-scroll="visi" data-nav="visi">
+      <span class="sico">🧭</span> Visi &amp; Misi
+    </a>
+    <a href="#pilar" data-scroll="pilar" data-nav="pilar">
+      <span class="sico">🏛️</span> Lima Pilar
+    </a>
+    <a href="#portofolio" data-scroll="portofolio" data-nav="portofolio">
+      <span class="sico">📚</span> Portofolio
+    </a>
+    <a href="#pelatihan" data-scroll="pelatihan" data-nav="pelatihan">
+      <span class="sico">🎯</span> Paket Pelatihan
+    </a>
+    <a href="#jasa" data-scroll="jasa" data-nav="jasa">
+      <span class="sico">🛠️</span> Layanan Jasa
+    </a>
+    <a href="#target" data-scroll="target" data-nav="target">
+      <span class="sico">👥</span> Target Pasar
+    </a>
+    <a href="#kontak" data-scroll="kontak" data-nav="kontak">
+      <span class="sico">✉️</span> Kontak
+    </a>
+  </nav>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-section-label">Paket In-House</div>
+  <nav class="sidebar-nav" id="sidebarPaketNav">
+    <a href="#pelatihan" data-open="paket-a">
+      <span class="sico">🔐</span> Paket A — Cyber Security
+      <span class="sbadge">Hot</span>
+    </a>
+    <a href="#pelatihan" data-open="paket-b">
+      <span class="sico">🤖</span> Paket B — AI Produktivitas
+    </a>
+    <a href="#pelatihan" data-open="paket-c">
+      <span class="sico">📶</span> Paket C — Fiber Optic
+    </a>
+    <a href="#pelatihan" data-open="paket-d">
+      <span class="sico">🖧</span> Paket D — Administrasi Jaringan
+    </a>
+  </nav>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-section-label">Jelajahi</div>
+  <nav class="sidebar-nav">
+    <a href="https://elearning.astuhariani.my.id/" target="_blank" rel="noopener">
+      <span class="sico">🎓</span> E-Learning TKJ <span class="sbadge">↗</span>
+    </a>
+    <a href="https://cp.astuhariani.my.id/" target="_blank" rel="noopener">
+      <span class="sico">🤖</span> AI Guru SMK TKJ <span class="sbadge">↗</span>
+    </a>
+    <a href="https://wargame.astuhariani.my.id/" target="_blank" rel="noopener">
+      <span class="sico">🎯</span> Panduan Wargame <span class="sbadge">↗</span>
+    </a>
+    <a href="https://youtube.com/@edu77plan" target="_blank" rel="noopener">
+      <span class="sico">▶️</span> YouTube Edu77 <span class="sbadge">↗</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-foot">
+    <b>ASGETARAVIA</b><br>
+    Digital &amp; Technology Studio<br>
+    Samarinda · <a href="mailto:astuhariani21@gmail.com" style="color:var(--primary);font-weight:700">astuhariani21@gmail.com</a>
+  </div>
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ===== TOPBAR ===== -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar" type="button">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="#beranda" data-scroll="beranda" aria-label="ASGETARAVIA — Beranda">
+      <span class="brand-mark">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ag-emblem"/></svg>
+      </span>
+      <span>ASGETARAVIA<small>DIGITAL &amp; TECHNOLOGY STUDIO</small></span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="#tentang" data-scroll="tentang">Tentang</a>
+      <a href="#pilar" data-scroll="pilar">Pilar</a>
+      <a href="#portofolio" data-scroll="portofolio">Portofolio</a>
+      <a href="#pelatihan" data-scroll="pelatihan">Pelatihan</a>
+      <a href="#jasa" data-scroll="jasa">Jasa</a>
+      <a href="#kontak" data-scroll="kontak">Kontak</a>
+      <a class="silang" href="https://elearning.astuhariani.my.id/" target="_blank" rel="noopener">E-Learning ↗</a>
+      <a class="silang" href="https://cp.astuhariani.my.id/" target="_blank" rel="noopener">AI Guru ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="beranda">
+  <div class="container hero-inner">
+    <div class="eyebrow">Digital &amp; Technology Studio</div>
+    <h1>Create <em>Beyond Boundaries.</em></h1>
+    <p>ASGETARAVIA adalah studio teknologi dan solusi digital yang berfokus pada pengembangan teknologi, produk digital, pendidikan, pelatihan, serta konsultasi teknologi informasi. Rooted in Values. Driven by Innovation.</p>
+    <div class="hero-tags">
+      <span>Digital Development</span><span>Digital Solutions</span><span>Learning Technology</span><span>Professional Training</span><span>Technology Consulting</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#portofolio" data-scroll="portofolio">Lihat Portofolio</a>
+      <a class="btn btn-ghost" href="#pelatihan" data-scroll="pelatihan">Paket Pelatihan</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== IDENTITAS BRAND ===== -->
+<section class="section" id="tentang">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Identitas Brand</div>
+        <h2>ASGETARAVIA <span style="color:var(--primary)">Digital &amp; Technology Studio</span></h2>
+        <p>Brand studio teknologi dan solusi digital yang dirancang untuk berkembang lintas sektor — bukan dibatasi pada jasa pembuatan website atau layanan komputer.</p>
+      </div>
+    </div>
+
+    <div class="ident-grid">
+      <div class="ident-card">
+        <h3>Identitas</h3>
+        <table class="ident-table" aria-label="Tabel identitas brand ASGETARAVIA">
+          <tr><td>Nama brand</td><td>ASGETARAVIA</td></tr>
+          <tr><td>Nama lengkap</td><td>ASGETARAVIA Digital &amp; Technology Studio</td></tr>
+          <tr><td>Tagline utama</td><td>Create Beyond Boundaries.</td></tr>
+          <tr><td>Tagline pendukung</td><td>Rooted in Values. Driven by Innovation.</td></tr>
+          <tr><td>Bidang</td><td>Teknologi, digital, pendidikan, pelatihan, dan konsultasi</td></tr>
+          <tr><td>Karakter</td><td>Futuristik, inovatif, profesional, dan berakar lokal</td></tr>
+        </table>
+      </div>
+
+      <div class="ident-card">
+        <h3>Filosofi Nama</h3>
+        <div class="filo-grid">
+          <div class="filo-item">
+            <div class="filo-code">AS</div>
+            <b>Inisial</b>
+            <span>Inisial pendiri.</span>
+          </div>
+          <div class="filo-item">
+            <div class="filo-code">GET</div>
+            <b>Getteng</b>
+            <span>Terinspirasi bahasa Bugis <i>Getteng</i> — keteguhan dan konsistensi.</span>
+          </div>
+          <div class="filo-item">
+            <div class="filo-code">ARA</div>
+            <b>Akar Lokal</b>
+            <span>Unsur kreatif yang menyiratkan akar dan identitas lokal Samarinda.</span>
+          </div>
+          <div class="filo-item">
+            <div class="filo-code">VIA</div>
+            <b>Perjalanan</b>
+            <span>Jalan, perjalanan, dan kemajuan.</span>
+          </div>
+        </div>
+        <div class="filo-meaning">
+          <b>Makna keseluruhan:</b> perjalanan inovasi yang berakar pada nilai dan kearifan lokal, memiliki keteguhan dalam berkarya, serta bergerak menuju masa depan melalui teknologi.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISI & MISI ===== -->
+<section class="section" id="visi" style="background:var(--surface-alt)">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Visi &amp; Misi</div>
+        <h2>Arah yang jelas, langkah yang terukur</h2>
+      </div>
+    </div>
+
+    <div class="vm-grid">
+      <div class="vm-card vision">
+        <h3>Visi</h3>
+        <p>Menjadi studio teknologi terpercaya yang menghadirkan inovasi digital berakar lokal untuk pendidikan, bisnis, dan pemerintahan.</p>
+      </div>
+
+      <div class="vm-card">
+        <h3>Misi</h3>
+        <ul class="vm-list">
+          <li><span class="num">01</span><span>Mengembangkan solusi teknologi yang bermanfaat dan berorientasi pada kebutuhan pengguna.</span></li>
+          <li><span class="num">02</span><span>Menghadirkan produk digital yang inovatif, fungsional, dan mudah digunakan.</span></li>
+          <li><span class="num">03</span><span>Mendorong transformasi digital di bidang pendidikan, pemerintahan, dan dunia usaha.</span></li>
+          <li><span class="num">04</span><span>Mengembangkan kompetensi melalui pendidikan, pelatihan, dan pendampingan teknologi.</span></li>
+          <li><span class="num">05</span><span>Menggabungkan inovasi modern dengan nilai, kreativitas, dan identitas lokal.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIMA PILAR ===== -->
+<section class="section" id="pilar">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Lima Pilar Layanan</div>
+        <h2>Solusi menyeluruh, satu ekosistem</h2>
+        <p>Setiap pilar saling melengkapi — dari pengembangan hingga pendampingan, dari produk hingga konsultasi.</p>
+      </div>
+    </div>
+
+    <div class="pilar-grid">
+      <article class="pilar-item">
+        <div class="pilar-num">01 / DEVELOPMENT</div>
+        <div class="pilar-ico">💻</div>
+        <h3>Development</h3>
+        <p>Pengembangan website, aplikasi, sistem informasi, dan perangkat lunak khusus sesuai kebutuhan klien.</p>
+      </article>
+
+      <article class="pilar-item">
+        <div class="pilar-num">02 / DIGITAL</div>
+        <div class="pilar-ico">🌐</div>
+        <h3>Digital</h3>
+        <p>Produk digital, digitalisasi proses kerja, solusi bisnis, integrasi teknologi, dan layanan berbasis digital.</p>
+      </article>
+
+      <article class="pilar-item">
+        <div class="pilar-num">03 / LEARNING</div>
+        <div class="pilar-ico">🎓</div>
+        <h3>Learning</h3>
+        <p>E-learning, LMS, media pembelajaran interaktif, modul digital, dan sistem pembelajaran berbasis teknologi.</p>
+      </article>
+
+      <article class="pilar-item">
+        <div class="pilar-num">04 / TRAINING</div>
+        <div class="pilar-ico">🧑‍🏫</div>
+        <h3>Training</h3>
+        <p>Pelatihan teknis, pelatihan digital, peningkatan kompetensi, workshop, dan pendampingan.</p>
+      </article>
+
+      <article class="pilar-item">
+        <div class="pilar-num">05 / CONSULTING</div>
+        <div class="pilar-ico">💡</div>
+        <h3>Consulting</h3>
+        <p>Konsultasi teknologi informasi, perencanaan infrastruktur, transformasi digital, dan solusi sistem.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PORTOFOLIO ===== -->
+<section class="section" id="portofolio" style="background:var(--surface-alt)">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Portofolio</div>
+        <h2>Karya yang sudah berjalan</h2>
+        <p>Karya berikut telah diselesaikan, diuji, dan didokumentasikan sebagai portofolio publik ASGETARAVIA.</p>
+      </div>
+    </div>
+
+    <div class="porto-grid">
+      <article class="porto-item">
+        <div class="porto-ico">📘</div>
+        <h3>Modul Praktikum ASJ XI &amp; XII</h3>
+        <p>Modul praktikum interaktif Administrasi Sistem Jaringan kelas XI &amp; XII.</p>
+        <span class="porto-pillar">Learning</span>
+      </article>
+
+      <article class="porto-item">
+        <div class="porto-ico">🎓</div>
+        <h3>Sistem E-Learning TKJ</h3>
+        <p>Platform pembelajaran daring untuk program TKJ/TJKT.</p>
+        <span class="porto-pillar">Learning</span>
+        <a class="porto-link" href="https://elearning.astuhariani.my.id/" target="_blank" rel="noopener">Kunjungi ↗</a>
+      </article>
+
+      <article class="porto-item">
+        <div class="porto-ico">🖥️</div>
+        <h3>Virtual Lab</h3>
+        <p>Laboratorium virtual untuk praktik jaringan &amp; server.</p>
+        <span class="porto-pillar">Learning</span>
+        <a class="porto-link" href="https://lab.astuhariani.my.id/" target="_blank" rel="noopener">Kunjungi ↗</a>
+      </article>
+
+      <article class="porto-item">
+        <div class="porto-ico">🎯</div>
+        <h3>Panduan Wargame</h3>
+        <p>Panduan lengkap 12 wargame OverTheWire dalam bahasa Indonesia.</p>
+        <span class="porto-pillar">Learning</span>
+        <a class="porto-link" href="https://wargame.astuhariani.my.id/" target="_blank" rel="noopener">Kunjungi ↗</a>
+      </article>
+
+      <article class="porto-item">
+        <div class="porto-ico">✨</div>
+        <h3>AI Guru SMK TKJ / AI Guru</h3>
+        <p>Kumpulan prompt siap pakai untuk penyusunan CP–TP–ATP.</p>
+        <span class="porto-pillar">Digital</span>
+        <a class="porto-link" href="https://cp.astuhariani.my.id/" target="_blank" rel="noopener">Kunjungi ↗</a>
+      </article>
+
+      <article class="porto-item">
+        <div class="porto-ico">💡</div>
+        <h3>100 Prompt AI untuk Guru</h3>
+        <p>Kumpulan prompt praktis untuk mendukung pekerjaan mengajar.</p>
+        <span class="porto-pillar">Digital</span>
+        <a class="porto-link" href="http://aplikasi.astuhariani.my.id" target="_blank" rel="noopener">Kunjungi ↗</a>
+      </article>
+    </div>
+
+    <div class="note good" style="margin-top:18px">
+      <b>Paket pelatihan lengkap</b> — Modul A (Cyber Security), B (AI Produktivitas), C (Fiber Optic), dan D (Administrasi Sistem &amp; Jaringan) tersedia sebagai pelatihan in-house. <a href="#pelatihan" data-scroll="pelatihan" style="color:var(--primary);font-weight:700">Lihat paket ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAKET PELATIHAN IN-HOUSE ===== -->
+<section class="section" id="pelatihan">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Paket Pelatihan In-House</div>
+        <h2>Pelatihan korporat keamanan siber, AI &amp; jaringan</h2>
+        <p>Pelatihan praktis berbasis standar kompetensi nasional &amp; internasional untuk perusahaan dan instansi di Samarinda.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+
+      <article class="card">
+        <div class="card-top">
+          <div class="card-ico">🔐</div>
+          <span class="badge badge-hot">Paling Diminati</span>
+        </div>
+        <h3>Paket A — Cyber Security Awareness &amp; Perlindungan Data</h3>
+        <p>Deteksi phishing, rekayasa sosial, malware; pengamanan akun, kata sandi, 2FA; pencegahan kebocoran dokumen &amp; cyber hygiene.</p>
+        <div class="price">Rp 3.500.000 – Rp 5.000.000<small>per kelas · maks. 20 peserta · 1 hari (4–6 jam)</small></div>
+        <div class="card-tags"><span>Seluruh Karyawan</span><span>Admin &amp; Manajemen</span></div>
+        <div class="card-actions">
+          <button class="btn btn-outline" data-open="paket-a" type="button">Detail Paket</button>
+          <button class="btn btn-solid" data-pilih="paket-a" type="button">Minta penawaran</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="card-ico">🤖</div>
+          <span class="badge badge-ready">Siap</span>
+        </div>
+        <h3>Paket B — Pemanfaatan AI untuk Produktivitas Kerja</h3>
+        <p>Teknik prompting untuk laporan, surat &amp; ringkasan; otomasi pengolahan teks, tabel &amp; presentasi; batasan keamanan data.</p>
+        <div class="price">Rp 3.000.000 – Rp 4.500.000<small>per kelas · maks. 20 peserta · 1 hari (4–6 jam)</small></div>
+        <div class="card-tags"><span>Staf Kantor &amp; HRD</span><span>ASN &amp; Pemasaran</span><span>Sertifikat Keikutsertaan</span></div>
+        <div class="card-actions">
+          <button class="btn btn-outline" data-open="paket-b" type="button">Detail Paket</button>
+          <button class="btn btn-solid" data-pilih="paket-b" type="button">Minta penawaran</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="card-ico">📶</div>
+          <span class="badge badge-ready">Siap</span>
+        </div>
+        <h3>Paket C — Instalasi, Terminasi &amp; Troubleshooting Fiber Optic</h3>
+        <p>Kabel optik, konektor, ODP/ODC &amp; K3 lapangan; praktik pengupasan, cleaving, fusion splicing &amp; tray; pengukuran redaman &amp; pelacakan.</p>
+        <div class="price">Rp 4.500.000 – Rp 7.500.000<small>per kelas · kapasitas menyesuaikan perangkat praktik · 1–2 hari (8–16 jam)</small></div>
+        <div class="card-tags"><span>Teknisi Lapangan</span><span>ISP &amp; NOC</span><span>BNSP Teknisi Instalasi &amp; Aktivasi</span></div>
+        <div class="card-actions">
+          <button class="btn btn-outline" data-open="paket-c" type="button">Detail Paket</button>
+          <button class="btn btn-solid" data-pilih="paket-c" type="button">Minta penawaran</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="card-ico">🖧</div>
+          <span class="badge badge-ready">Siap</span>
+        </div>
+        <h3>Paket D — Perencanaan, Administrasi Sistem &amp; Jaringan</h3>
+        <p>Survei kebutuhan, desain topologi &amp; pengalamatan IP; konfigurasi perangkat, VLAN &amp; routing dasar; administrasi server &amp; hardening.</p>
+        <div class="price">Rp 4.500.000 – Rp 7.500.000<small>per kelas · maks. 20 peserta · 1–2 hari (8–16 jam)</small></div>
+        <div class="card-tags"><span>IT Support</span><span>Network Admin</span><span>BNSP Junior Network Administrator</span></div>
+        <div class="card-actions">
+          <button class="btn btn-outline" data-open="paket-d" type="button">Detail Paket</button>
+          <button class="btn btn-solid" data-pilih="paket-d" type="button">Minta penawaran</button>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="note good" style="margin-top:18px">
+      <b>Opsi sesi singkat (2–3 jam):</b> tersedia Executive Briefing / Workshop ringkas mulai <b>Rp 1.750.000 – Rp 2.500.000</b>. Jadwal fleksibel: akhir pekan (Sabtu/Minggu) atau sesi khusus di luar jam dinas mengajar.
+    </div>
+
+    <div class="note">
+      <b>Fasilitas &amp; cakupan biaya:</b> honorarium fasilitator, penyusunan silabus khusus perusahaan, modul materi (PDF), template latihan, dan sertifikat keikutsertaan sudah termasuk. Perusahaan menyediakan ruang pelatihan, proyektor, internet, konsumsi peserta, serta alat/bahan praktik lapangan (khusus Paket C/D bila menggunakan perangkat perusahaan). Estimasi biaya merupakan acuan standar wilayah Kota Samarinda dan dapat disesuaikan berdasarkan jumlah peserta, durasi, serta kebutuhan alat praktik.
+    </div>
+  </div>
+</section>
+
+<!-- ===== LAYANAN JASA PEMBUATAN E-LEARNING & MODUL ===== -->
+<section class="section" id="jasa" style="background:var(--surface-alt)">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Layanan Jasa</div>
+        <h2>Pembuatan E-Learning &amp; Modul Ajar</h2>
+        <p>Jasa pembuatan media pembelajaran digital dan modul interaktif untuk sekolah, MGMP, dan lembaga pendidikan — berbagai mata pelajaran, bukan hanya TKJ/TJKT.</p>
+      </div>
+    </div>
+
+    <div class="jasa-grid">
+      <article class="jasa-item">
+        <div class="jasa-ico">📘</div>
+        <h3>Modul Interaktif HTML</h3>
+        <p>Modul praktikum seperti seri ASJ XI &amp; XII — accordion per modul, pencarian perintah, tombol salin, tips anti-error, dan rubrik penilaian.</p>
+      </article>
+
+      <article class="jasa-item">
+        <div class="jasa-ico">🎯</div>
+        <h3>Media Pembelajaran Digital</h3>
+        <p>Kuis interaktif, simulasi, video embed, dan penilaian mandiri yang bisa diakses dari laptop atau ponsel siswa.</p>
+      </article>
+
+      <article class="jasa-item">
+        <div class="jasa-ico">🎓</div>
+        <h3>LMS / E-Learning</h3>
+        <p>Platform kursus lengkap dengan modul berjenjang, evaluasi, progress belajar, dan halaman guru/admin.</p>
+      </article>
+
+      <article class="jasa-item">
+        <div class="jasa-ico">📋</div>
+        <h3>Modul Ajar &amp; Perangkat Kurikulum</h3>
+        <p>CP, TP, ATP, modul ajar, dan perangkat kurikulum lain dalam format digital yang siap pakai dan mudah disesuaikan.</p>
+      </article>
+
+      <article class="jasa-item">
+        <div class="jasa-ico">✅</div>
+        <h3>Latihan &amp; Evaluasi</h3>
+        <p>Bank soal, kuis interaktif, lembar kerja siswa, dan rubrik penilaian — semua digital dan otomatis menghitung hasil.</p>
+      </article>
+
+      <article class="jasa-item">
+        <div class="jasa-ico">🔄</div>
+        <h3>Digitalisasi Modul Cetak</h3>
+        <p>Mengubah modul PDF atau dokumen cetak menjadi versi digital interaktif yang lebih mudah diakses siswa.</p>
+      </article>
+    </div>
+
+    <div class="jasa-note">
+      Harga jasa disesuaikan dengan lingkup pekerjaan — hubungi kami untuk penawaran.
+    </div>
+
+    <!-- Preview hasil -->
+    <div class="jasa-preview">
+      <div class="jasa-preview-head">
+        <h3>Contoh hasil — Modul Praktikum ASJ</h3>
+        <span>Cuplikan modul interaktif yang sudah dibuat</span>
+      </div>
+
+      <div class="modul-prev">
+        <div class="modul-prev-top">
+          <span class="modul-prev-tag">Lab ASJ • Proxmox Shared Server</span>
+          <span class="modul-prev-tag soft">Kelas XI TKJ / TJKT</span>
+          <span class="modul-prev-tag soft">Debian 13 CLI</span>
+        </div>
+
+        <div class="modul-prev-card">
+          <div class="modul-prev-header">
+            <div class="modul-prev-num">01</div>
+            <div class="modul-prev-title">Akses Jarak Jauh (SSH) &amp; Pengenalan Server</div>
+          </div>
+          <div class="modul-prev-body">
+            <p>Siswa login ke server Linux dari laptop masing-masing menggunakan protokol SSH.</p>
+            <div class="modul-prev-cmd">ssh siswa1@192.168.188.101</div>
+            <div class="modul-prev-desc">Membuka koneksi remote dari laptop ke Server-A menggunakan akun siswa1.</div>
+          </div>
+        </div>
+
+        <div class="modul-prev-card">
+          <div class="modul-prev-header">
+            <div class="modul-prev-num">02</div>
+            <div class="modul-prev-title">Terminal &amp; Perintah Dasar (Multi-User)</div>
+          </div>
+          <div class="modul-prev-body">
+            <p>Melihat posisi direktori dan siapa saja teman satu server yang sedang login.</p>
+            <div class="modul-prev-cmd">who</div>
+            <div class="modul-prev-desc">Menampilkan daftar teman satu server yang sedang aktif beserta IP laptop mereka.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="jasa-preview-foot">
+        <a class="btn btn-solid" href="https://elearning.astuhariani.my.id/" target="_blank" rel="noopener">Lihat modul lengkap di E-Learning ↗</a>
+        <button class="btn btn-outline" data-scroll="kontak" type="button">Minta penawaran</button>
+      </div>
+    </div>
+
+    <!-- Cara kerja -->
+    <div class="jasa-steps">
+      <div class="jasa-step">
+        <div class="jasa-step-num">01</div>
+        <b>Konsultasi</b>
+        <span>Diskusi kebutuhan: mata pelajaran, materi, dan target audiens (guru, MGMP, atau sekolah).</span>
+      </div>
+      <div class="jasa-step">
+        <div class="jasa-step-num">02</div>
+        <b>Perancangan</b>
+        <span>Menyusun struktur modul, alur belajar, dan materi bersama guru mapel.</span>
+      </div>
+      <div class="jasa-step">
+        <div class="jasa-step-num">03</div>
+        <b>Pembuatan &amp; Uji Coba</b>
+        <span>Produksi modul interaktif, uji coba di kelas, dan revisi sesuai masukan.</span>
+      </div>
+      <div class="jasa-step">
+        <div class="jasa-step-num">04</div>
+        <b>Penyerahan &amp; Pendampingan</b>
+        <span>Serah terima hasil, pelatihan singkat pemakaian, dan dukungan pasca-serahan.</span>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="jasa-cta">
+      <div class="jasa-cta-txt">
+        <b>Butuh modul atau e-learning untuk mata pelajaran Anda?</b>
+        <span>Konsultasi gratis via WhatsApp — ceritakan kebutuhan dan target waktu Anda.</span>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/6285179930277?text=Halo%2C%20saya%20ingin%20konsultasi%20pembuatan%20e-learning%20%2F%20modul%20ajar." target="_blank" rel="noopener">Konsultasi via WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TARGET PASAR ===== -->
+<section class="section" id="target">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Target Pasar</div>
+        <h2>Untuk siapa kami berkarya</h2>
+      </div>
+    </div>
+
+    <div class="target-grid">
+      <div class="target-item">
+        <div class="target-ico">🎓</div>
+        <b>Pendidikan</b>
+        <span>Sekolah, perguruan tinggi, guru, siswa, lembaga pendidikan.</span>
+      </div>
+      <div class="target-item">
+        <div class="target-ico">🏛️</div>
+        <b>Pemerintahan</b>
+        <span>Instansi pemerintah dan unit pelayanan publik.</span>
+      </div>
+      <div class="target-item">
+        <div class="target-ico">🏢</div>
+        <b>Perusahaan &amp; UMKM</b>
+        <span>Bisnis yang membutuhkan sistem digital dan otomasi.</span>
+      </div>
+      <div class="target-item">
+        <div class="target-ico">📚</div>
+        <b>Lembaga Pelatihan</b>
+        <span>Pusat pelatihan, lembaga kursus, penyelenggara kompetensi.</span>
+      </div>
+      <div class="target-item">
+        <div class="target-ico">👤</div>
+        <b>Individu &amp; Profesional</b>
+        <span>Pengguna produk digital, pelatihan, atau konsultasi teknologi.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== JELAJAHI EKOSISTEM ===== -->
+<section class="section" id="silang" style="background:var(--surface-alt)">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Jelajahi Ekosistem</div>
+        <h2>Kanal lain dari ASGETARAVIA</h2>
+      </div>
+    </div>
+    <div class="silang-grid">
+      <a class="silang-card" href="https://elearning.astuhariani.my.id/" target="_blank" rel="noopener">
+        <span class="silang-ico">🎓</span>
+        <span><b>E-Learning TKJ</b><span>Platform pembelajaran &amp; Lab virtual</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="silang-card" href="https://cp.astuhariani.my.id/" target="_blank" rel="noopener">
+        <span class="silang-ico">🤖</span>
+        <span><b>AI Guru SMK TKJ</b><span>20 prompt siap pakai CP–TP–ATP</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="silang-card" href="https://youtube.com/@edu77plan" target="_blank" rel="noopener">
+        <span class="silang-ico">▶️</span>
+        <span><b>YouTube Edu77</b><span>Video pembelajaran TKJ/TJKT</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="silang-card" href="https://youtube.com/@edu77plan" target="_blank" rel="noopener">
+        <span class="silang-ico">▶️</span>
+        <span><b>YouTube Edu77</b><span>Video pembelajaran TKJ/TJKT</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="silang-card" href="https://wargame.astuhariani.my.id/" target="_blank" rel="noopener">
+        <span class="silang-ico">🎯</span>
+        <span><b>Panduan Wargame</b><span>12 wargame OverTheWire</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="silang-card" href="https://lab.astuhariani.my.id/" target="_blank" rel="noopener">
+        <span class="silang-ico">🖥️</span>
+        <span><b>Virtual Lab</b><span>Lab virtual jaringan &amp; server</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="silang-card" href="http://aplikasi.astuhariani.my.id" target="_blank" rel="noopener">
+        <span class="silang-ico">💡</span>
+        <span><b>100 Prompt AI untuk Guru</b><span>Prompt praktis untuk mengajar</span></span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KONTAK ===== -->
+<section class="section" id="kontak">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Hubungi Kami</div>
+        <h2>Minta penawaran</h2>
+        <p>Isi formulir untuk permintaan pelatihan, jasa pembuatan e-learning/modul, demo produk, atau kerja sama pengembangan bahan ajar. Kami akan merespons melalui email atau WhatsApp.</p>
+      </div>
+    </div>
+
+    <div class="form-wrap">
+      <div class="form-card">
+        <h3>Formulir Permintaan</h3>
+        <p class="lead">Pilih salah satu cara pengiriman di bawah — pesan akan otomatis terisi.</p>
+        <form id="quotationForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="nama">Nama <span style="color:var(--danger)">*</span></label>
+              <input id="nama" type="text" required>
+            </div>
+            <div class="field">
+              <label for="instansi">Instansi / Sekolah</label>
+              <input id="instansi" type="text">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email">
+            </div>
+            <div class="field">
+              <label for="wa">No. WhatsApp</label>
+              <input id="wa" type="tel">
+            </div>
+          </div>
+          <div class="field">
+            <label for="program">Program / Layanan <span style="color:var(--danger)">*</span></label>
+            <select id="program" required>
+              <option value="">— Pilih program —</option>
+              <option value="Paket A — Cyber Security Awareness & Perlindungan Data">Paket A — Cyber Security Awareness &amp; Perlindungan Data</option>
+              <option value="Paket B — Pemanfaatan AI untuk Produktivitas Kerja">Paket B — Pemanfaatan AI untuk Produktivitas Kerja</option>
+              <option value="Paket C — Instalasi, Terminasi & Troubleshooting Fiber Optic">Paket C — Instalasi, Terminasi &amp; Troubleshooting Fiber Optic</option>
+              <option value="Paket D — Perencanaan, Administrasi Sistem & Jaringan">Paket D — Perencanaan, Administrasi Sistem &amp; Jaringan</option>
+              <option value="Sesi Singkat (2–3 Jam) / Executive Briefing">Sesi Singkat (2–3 Jam) / Executive Briefing</option>
+              <option value="Jasa Pembuatan E-Learning / Modul">Jasa Pembuatan E-Learning / Modul</option>
+              <option value="Konsultasi Media Pembelajaran">Konsultasi Media Pembelajaran</option>
+              <option value="Lainnya / Konsultasi">Lainnya / Konsultasi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" placeholder="Ceritakan kebutuhan Anda: mata pelajaran, jumlah peserta, lokasi, target tanggal, dll."></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-solid" type="button" id="kirimWA">Kirim via WhatsApp</button>
+            <button class="btn btn-outline" type="button" id="kirimEmail">Kirim via Email</button>
+          </div>
+          <div class="form-msg" id="formMsg">Pesan Anda sedang dibuka di aplikasi yang dipilih. Jika tidak terbuka, hubungi kami langsung melalui kanal di samping.</div>
+        </form>
+      </div>
+
+      <div class="form-card">
+        <h3>Kontak Langsung</h3>
+        <p class="lead">Atau hubungi kami melalui kanal berikut.</p>
+        <div class="contact-list">
+          <a href="https://wa.me/6285179930277" target="_blank" rel="noopener">💬 WhatsApp · 0851-7993-0277</a>
+          <a href="mailto:astuhariani21@gmail.com">✉️ astuhariani21@gmail.com</a>
+          <a href="https://www.instagram.com/edu77plan/" target="_blank" rel="noopener">📷 Instagram @edu77plan</a>
+          <a href="https://youtube.com/@edu77plan" target="_blank" rel="noopener">▶️ YouTube Edu77</a>
+        </div>
+        <div style="margin-top:18px;font-size:12px;color:var(--muted);line-height:1.7">
+          <b style="color:var(--text)">Area layanan:</b> Samarinda &amp; sekitarnya · Daring untuk nasional.<br>
+          <b style="color:var(--text)">Jam respons:</b> 1×24 jam hari kerja.<br>
+          <b style="color:var(--text)">Fasilitator:</b> Astuhariani — Asesor Kompetensi BNSP.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> ASGETARAVIA — Digital &amp; Technology Studio · Create Beyond Boundaries.</span>
+    <span class="footer-links">
+      <a href="https://elearning.astuhariani.my.id/" target="_blank" rel="noopener">E-Learning</a>
+      <a href="https://cp.astuhariani.my.id/" target="_blank" rel="noopener">AI Guru</a>
+      <a href="https://youtube.com/@edu77plan" target="_blank" rel="noopener">YouTube</a>
+    </span>
+  </div>
+</footer>
+
+<!-- MODAL DETAIL PAKET -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="card-ico" id="modalIco">🔐</div>
+      <div>
+        <h3 id="modalTitle">Judul</h3>
+        <div class="modal-sub" id="modalSub"></div>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Tutup" type="button">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<script>
+/* ===== DATA PAKET ===== */
+const PAKET = {
+  'paket-a': {
+    ico: '🔐',
+    title: 'Paket A — Cyber Security Awareness & Perlindungan Data',
+    badge: 'Paling Diminati',
+    badgeClass: 'badge-hot',
+    meta: ['1 hari (4–6 jam)', 'Maks. 20 peserta'],
+    price: 'Rp 3.500.000 – Rp 5.000.000 / kelas',
+    desc: 'Pelatihan kesadaran keamanan siber untuk seluruh karyawan, staf administrasi, manajemen, dan operasional. Membangun kebiasaan digital yang aman untuk melindungi akun, perangkat, dokumen, dan operasional perusahaan.',
+    target: 'Seluruh karyawan, staf admin, manajemen & operasional',
+    isi: [
+      'Deteksi modus phishing, rekayasa sosial & malware',
+      'Pengamanan akun kerja, kata sandi, 2FA & perangkat',
+      'Pencegahan kebocoran dokumen internal & cyber hygiene',
+      'Respons awal dan pelaporan insiden'
+    ],
+    daftarIsi: [
+      'Pendahuluan — Rancangan pelaksanaan dan jadwal 4–6 jam',
+      'Modul 1 — Dasar keamanan siber dan risiko informasi',
+      'Modul 2 — Ancaman umum: phishing, rekayasa sosial, dan malware',
+      'Modul 3 — Keamanan akun, kata sandi, dan MFA',
+      'Modul 4 — Keamanan perangkat dan kebiasaan kerja',
+      'Modul 5 — Perlindungan dokumen dan data perusahaan',
+      'Modul 6 — Respons awal dan pelaporan insiden',
+      'Lampiran — Workbook peserta dan studi kasus',
+      'Lampiran — Evaluasi, kunci jawaban, dan rubrik',
+      'Lampiran — Slide instruktur dan panduan fasilitator',
+      'Lampiran — Template kebijakan ringkas, checklist, dan glosarium',
+      'Lampiran — Referensi'
+    ],
+    profilPeserta: [
+      {label: 'Peserta', value: 'Karyawan, staf administrasi, manajemen, operasional; tidak mensyaratkan latar belakang TI.'},
+      {label: 'Jumlah', value: 'Maksimal 20 peserta per kelas; ideal 10–20 orang.'},
+      {label: 'Prasyarat', value: 'Mampu menggunakan komputer atau smartphone dan aplikasi kerja sehari-hari.'},
+      {label: 'Perangkat peserta', value: 'Laptop/ponsel kerja atau perangkat latihan; akses internet bila diperlukan.'},
+      {label: 'Peran perusahaan', value: 'Menyediakan kebijakan keamanan, kontak helpdesk/IT, ruang kelas, proyektor, dan contoh dokumen yang telah disanitasi.'}
+    ],
+    skema: 'Kurikulum ASGETARAVIA (disusun sendiri).',
+    kredensial: 'Fasilitator memegang sertifikasi EC-Council Ethical Hacking Essentials (EHE).',
+    batasPenggunaan: 'Modul ini bukan audit keamanan, bukan pengganti kebijakan keamanan informasi, bukan nasihat hukum, dan bukan sertifikasi kompetensi. Jangan menggunakan akun atau data produksi untuk praktik. Jangan mengirim tautan uji, lampiran, atau pesan simulasi kepada karyawan tanpa persetujuan tertulis dan koordinasi dengan penanggung jawab organisasi.',
+    note: 'Materi bersifat defensif. Semua praktik menggunakan contoh fiktif, perangkat latihan, dan akun demo yang disediakan secara sah.'
+  },
+
+  'paket-b': {
+    ico: '🤖',
+    title: 'Paket B — Pemanfaatan AI untuk Produktivitas Kerja',
+    badge: 'Siap',
+    badgeClass: 'badge-ready',
+    meta: ['1 hari (4–6 jam)', 'Maks. 20 peserta'],
+    price: 'Rp 3.000.000 – Rp 4.500.000 / kelas',
+    desc: 'Pelatihan pemanfaatan AI untuk pekerjaan administratif: dari pengenalan AI hingga penerapan praktis dalam dokumen, pengolahan informasi, ringkasan, spreadsheet, presentasi, dan penggunaan AI yang bertanggung jawab.',
+    target: 'ASN, staf kantor, HRD, administrasi, dan pemasaran',
+    isi: [
+      'Prompting efektif: kerangka enam unsur dan iterasi',
+      'Dokumen kantor: surat, notulen, laporan, ringkasan, dan pengolahan informasi',
+      'Spreadsheet: menyusun rumus, menjelaskan error, dan validasi hasil',
+      'Presentasi sesuai audiens; etika, privasi, dan human-in-the-loop'
+    ],
+    daftarIsi: [
+      'Modul 1 — Desain program dan peta kompetensi',
+      'Modul 2 — Materi teori: dasar AI, prompting, dokumen, informasi, spreadsheet, presentasi, etika dan keamanan',
+      'Modul 3 — Studi kasus dan praktik langkah demi langkah',
+      'Modul 4 — Workbook peserta',
+      'Modul 5 — Evaluasi, kunci jawaban, dan rubrik',
+      'Modul 6 — Rancangan slide instruktur',
+      'Modul 7 — Panduan fasilitator dan tindak lanjut'
+    ],
+    profilPeserta: [
+      {label: 'Peserta', value: 'ASN, staf kantor, HRD, administrasi, dan pemasaran.'},
+      {label: 'Jumlah', value: 'Maksimal 20 peserta per kelas.'},
+      {label: 'Prasyarat', value: 'Mampu menggunakan komputer/ponsel dan aplikasi kerja sehari-hari.'},
+      {label: 'Perangkat peserta', value: 'Komputer/ponsel, koneksi internet, workbook, dan data simulasi.'},
+      {label: 'Peran perusahaan', value: 'Menyediakan akun aplikasi yang sah dan disetujui organisasi; sediakan latihan cetak bila akses tidak tersedia.'}
+    ],
+    skema: 'Kurikulum ASGETARAVIA (disusun sendiri).',
+    batasPenggunaan: 'AI adalah alat bantu. Kelancaran bahasa tidak menjamin kebenaran; tanggung jawab hasil akhir tetap pada manusia. Jangan memasukkan data pribadi, rahasia dagang, kredensial, data pelanggan/pegawai, atau dokumen internal ke layanan AI publik tanpa persetujuan. Semua keluaran AI wajib diperiksa manusia sebelum digunakan, dikirim, dipublikasikan, atau dijadikan dasar keputusan.',
+    note: 'Modul mencakup 7 bab teori, 4 studi kasus, 6 praktik, workbook peserta, dan evaluasi. Durasi fleksibel 4–6 jam mengikuti agenda pada modul.'
+  },
+
+  'paket-c': {
+    ico: '📶',
+    title: 'Paket C — Instalasi, Terminasi & Troubleshooting Fiber Optic',
+    badge: 'Siap',
+    badgeClass: 'badge-ready',
+    meta: ['1–2 hari (8–16 jam)', 'Menyesuaikan perangkat praktik'],
+    price: 'Rp 4.500.000 – Rp 7.500.000 / kelas',
+    desc: 'Pelatihan teknis jaringan fiber optik: konstruksi kabel dan komponen FTTH, konsep instalasi, terminasi, pengujian, serta penelusuran gangguan. Penekanan pada ketelitian dokumentasi, pembacaan hasil ukur, keselamatan kerja, dan pengambilan keputusan teknis berdasarkan bukti.',
+    target: 'Teknisi ISP, teknisi instalasi/pemeliharaan, staf NOC lapangan & personel kontraktor jaringan',
+    isi: [
+      'Kabel optik, konektor, ODP/ODC & standar K3 lapangan',
+      'Praktik pengupasan, cleaving, fusion splicing & tray',
+      'Pengukuran redaman (OPM/OLS) & pelacakan (OTDR/VFL)',
+      'Studi kasus dan troubleshooting dasar',
+      'Evaluasi dan template laporan'
+    ],
+    daftarIsi: [
+      'Modul 1 — Dasar FO: prinsip transmisi, core, cladding, coating, single-mode/multimode, redaman (1 jam)',
+      'Modul 2 — Kabel & komponen: konstruksi kabel, drop/feeder, pigtail, patch cord, konektor, adaptor, closure (1 jam)',
+      'Modul 3 — Arsitektur FTTH: topologi, OLT, ODC, splitter, ODP, ONT/ONU, diagram dan labeling (1 jam)',
+      'Modul 4 — K3 & mutu: risiko laser/serpihan, kebersihan konektor, APD, housekeeping, dokumentasi (1 jam)',
+      'Modul 5 — Instalasi & terminasi: persiapan, inspeksi, konsep penyambungan, manajemen kabel dan mutu (1,5 jam)',
+      'Modul 6 — Pengujian: OPM/OLS, VFL, OTDR; dB/dBm, loss budget, contoh hasil ukur (1 jam)',
+      'Modul 7 — Troubleshooting: gejala, hipotesis, bukti, eskalasi dan laporan (1 jam)',
+      'Modul 8 — Proyek & evaluasi: analisis kasus, diagram, hasil uji simulasi, presentasi (0,5 jam)'
+    ],
+    profilPeserta: [
+      {label: 'Peserta', value: 'Teknisi ISP, teknisi instalasi/pemeliharaan, staf NOC lapangan, dan personel kontraktor jaringan.'},
+      {label: 'Jumlah', value: 'Menyesuaikan jumlah perangkat praktik yang tersedia di lokasi. Semakin banyak alat, semakin banyak peserta yang dapat dilayani.'},
+      {label: 'Prasyarat', value: 'Pemahaman dasar jaringan komputer disarankan; pengalaman FO tidak wajib. Peserta wajib mengikuti pengarahan keselamatan sebelum demonstrasi atau praktik.'},
+      {label: 'Metode', value: 'Paparan interaktif, demonstrasi, latihan identifikasi komponen, simulasi pembacaan hasil ukur, studi kasus, dan proyek kelompok.'},
+      {label: 'Sarana', value: 'Contoh kabel/pigtail, konektor, adaptor, patch cord, closure, ODP/ODC atau panel demonstrasi, OPM/OLS/VFL/OTDR untuk demonstrasi, diagram, lembar inspeksi, proyektor, APD, serta wadah khusus limbah serat.'}
+    ],
+    skema: 'Kurikulum ASGETARAVIA (disusun sendiri).',
+    kredensial: 'Fasilitator memegang sertifikasi BNSP Teknisi Instalasi dan Aktivasi.',
+    batasPenggunaan: 'Jangan melihat langsung ke ujung serat, konektor, atau port optik. Anggap jalur aktif sampai dipastikan aman oleh personel berwenang. Alat cleaving, fusion splicer, laser optik, dan penanganan serpihan serat hanya digunakan/dilakukan personel kompeten dengan SOP, pengawasan, dan perlindungan yang sesuai. Rincian teknis mengikuti SOP pabrikan dan standar organisasi; modul ini bukan pengganti pelatihan kompetensi penggunaan alat.',
+    note: 'Praktik lapangan menggunakan perangkat perusahaan bila tersedia. Standar K3 wajib diikuti selama praktik. Harga final menyesuaikan durasi, lokasi, kebutuhan alat khusus, bahan habis pakai, penyesuaian materi, dan kebutuhan instruktur tambahan. Transportasi/akomodasi di luar Samarinda dibicarakan terpisah.'
+  },
+
+  'paket-d': {
+    ico: '🖧',
+    title: 'Paket D — Perencanaan, Administrasi Sistem & Jaringan',
+    badge: 'Siap',
+    badgeClass: 'badge-ready',
+    meta: ['1–2 hari (8–16 jam)', 'Maks. 20 peserta'],
+    price: 'Rp 4.500.000 – Rp 7.500.000 / kelas',
+    desc: 'Pelatihan Administrasi Sistem dan Jaringan: dasar perencanaan dan pengelolaan infrastruktur IT. Peserta mempelajari cara memahami kebutuhan pengguna, merancang topologi, menyusun skema pengalamatan IP, memahami segmentasi jaringan, konfigurasi dasar perangkat, administrasi layanan server, serta pendekatan troubleshooting yang terdokumentasi.',
+    target: 'Staf IT, teknisi jaringan, teknisi komputer, operator sistem & calon administrator jaringan',
+    isi: [
+      'Survei kebutuhan, desain topologi & pengalamatan IP',
+      'Konfigurasi perangkat, bandwidth, VLAN & routing dasar',
+      'Administrasi layanan server (ASJ) & hardening dasar',
+      'Studi kasus, proyek, evaluasi, template survei',
+      'Skenario troubleshooting'
+    ],
+    daftarIsi: [
+      'Modul 1 — Dasar jaringan: LAN/WAN, perangkat, media, OSI dan TCP/IP (1 jam)',
+      'Modul 2 — Survei dan desain: kebutuhan, topologi fisik/logis, kapasitas, dokumentasi (1 jam)',
+      'Modul 3 — IP dan subnetting: IPv4, network/host, prefix, subnet, gateway, tabel IP (1,25 jam)',
+      'Modul 4 — Switching dan routing: MAC, VLAN, access/trunk, routing dasar, default route (1,25 jam)',
+      'Modul 5 — Layanan sistem: DHCP, DNS, file sharing, akun, layanan server (1 jam)',
+      'Modul 6 — Keamanan dan backup: hardening dasar, patch, firewall, least privilege, backup (0,75 jam)',
+      'Modul 7 — Troubleshooting: metode diagnosis, ping, ipconfig/ifconfig, route, log (1 jam)',
+      'Modul 8 — Proyek dan evaluasi: desain, simulasi, presentasi, post-test (0,75 jam)'
+    ],
+    profilPeserta: [
+      {label: 'Peserta', value: 'Staf IT, teknisi jaringan, teknisi komputer, operator sistem, dan calon administrator jaringan.'},
+      {label: 'Jumlah', value: 'Maksimal 20 peserta per kelas.'},
+      {label: 'Prasyarat', value: 'Peserta sebaiknya mengenal penggunaan komputer dan sistem operasi dasar. Pengalaman konfigurasi router/switch tidak wajib; kelas dapat dimulai dari konsep dasar.'},
+      {label: 'Metode', value: 'Paparan interaktif, demonstrasi, latihan perhitungan, simulasi topologi, praktik konfigurasi pada lab terisolasi, studi kasus, dan proyek kelompok.'},
+      {label: 'Sarana', value: 'Komputer/laptop, simulator jaringan, switch/router lab bila tersedia, access point, server virtual atau komputer server, kabel jaringan, proyektor, serta lembar kerja.'}
+    ],
+    skema: 'Kurikulum ASGETARAVIA (disusun sendiri).',
+    kredensial: 'Fasilitator memegang sertifikasi BNSP Junior Network Administrator.',
+    batasPenggunaan: 'Latihan dilakukan pada perangkat milik sendiri/organisasi yang telah mendapat izin, atau pada simulator dan laboratorium terisolasi. Jangan melakukan pemindaian, perubahan konfigurasi, atau pengujian terhadap jaringan pihak lain tanpa otorisasi tertulis. Perintah diagnostik (ipconfig, ping, traceroute, nslookup, dll.) hanya digunakan pada perangkat/jaringan yang diizinkan.',
+    note: 'Praktik konfigurasi mengikuti perangkat yang tersedia di lokasi pelatihan. Harga final menyesuaikan durasi, lokasi, kebutuhan perangkat laboratorium, lisensi/perangkat lunak, penyesuaian materi, dan jumlah instruktur. Transportasi/akomodasi di luar Samarinda serta alat praktik khusus dibicarakan terpisah.'
+  }
+};
+
+/* ===== SIDEBAR ===== */
+const menuBtn = document.getElementById('menuBtn');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+const sidebarClose = document.getElementById('sidebarClose');
+
+function openSidebar() {
+  sidebar.classList.add('open');
+  overlay.classList.add('open');
+  menuBtn.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('sidebar-open');
+}
+function closeSidebar() {
+  sidebar.classList.remove('open');
+  overlay.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('sidebar-open');
+}
+
+menuBtn.addEventListener('click', () => {
+  sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+});
+overlay.addEventListener('click', closeSidebar);
+sidebarClose.addEventListener('click', closeSidebar);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
+});
+
+/* ===== SCROLL HANDLER ===== */
+function scrollToId(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const headerH = document.getElementById('topbar')?.offsetHeight || 0;
+  if (id === 'beranda') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    const top = target.getBoundingClientRect().top + window.scrollY - headerH - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+  if (history.replaceState) history.replaceState(null, '', '#' + id);
+}
+
+function setActiveNav(id) {
+  document.querySelectorAll('#sidebarMainNav a[data-nav]').forEach(a => {
+    a.classList.toggle('active', a.dataset.nav === id);
+  });
+}
+
+document.querySelectorAll('[data-scroll]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    const id = el.dataset.scroll;
+    const inSidebar = !!el.closest('.sidebar');
+    if (inSidebar) {
+      closeSidebar();
+      setActiveNav(id);
+    }
+    scrollToId(id);
+  });
+});
+
+/* Klik paket di sidebar → buka modal */
+document.querySelectorAll('#sidebarPaketNav a[data-open]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const id = a.dataset.open;
+    closeSidebar();
+    setTimeout(() => openModal(id), 220);
+  });
+});
+
+/* Update active nav saat scroll */
+if ('IntersectionObserver' in window) {
+  const sections = ['beranda','tentang','visi','pilar','portofolio','pelatihan','jasa','target','kontak']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setActiveNav(entry.target.id);
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => io.observe(s));
+}
+
+/* ===== MODAL ===== */
+const modalOverlay = document.getElementById('modalOverlay');
+const modalIco = document.getElementById('modalIco');
+const modalTitle = document.getElementById('modalTitle');
+const modalSub = document.getElementById('modalSub');
+const modalBody = document.getElementById('modalBody');
+const modalFoot = document.getElementById('modalFoot');
+const modalClose = document.getElementById('modalClose');
+
+function openModal(id) {
+  const data = PAKET[id];
+  if (!data) return;
+
+  modalIco.textContent = data.ico;
+  modalTitle.textContent = data.title;
+  modalSub.innerHTML = `<span class="badge ${data.badgeClass}">${data.badge}</span>` +
+    data.meta.map(m => `<span>${m}</span>`).join('');
+
+  let html = `<div class="modal-price"><b>${data.price}</b><span>Estimasi investasi wilayah Kota Samarinda</span></div>`;
+  html += `<p>${data.desc}</p>`;
+
+  if (data.target) {
+    html += `<h4>Target Peserta</h4><p style="margin:0 0 10px">${data.target}</p>`;
+  }
+
+  if (data.isi && data.isi.length) {
+    html += `<h4>Materi Inti &amp; Output Praktik</h4><ul>${data.isi.map(i => `<li>${i}</li>`).join('')}</ul>`;
+  }
+
+  if (data.daftarIsi && data.daftarIsi.length) {
+    html += `<h4>Daftar Isi Modul</h4><ul>${data.daftarIsi.map(i => `<li>${i}</li>`).join('')}</ul>`;
+  }
+
+  if (data.profilPeserta && data.profilPeserta.length) {
+    html += `<h4>Profil Peserta &amp; Prasyarat</h4><div class="modal-table">`;
+    data.profilPeserta.forEach(p => {
+      html += `<div class="modal-row"><b>${p.label}</b><span>${p.value}</span></div>`;
+    });
+    html += `</div>`;
+  }
+
+  if (data.skema) {
+    html += `<div class="modal-note"><b>Skema:</b> ${data.skema}</div>`;
+  }
+  if (data.kredensial) {
+    html += `<div class="modal-note"><b>Kredensial fasilitator:</b> ${data.kredensial}</div>`;
+  }
+  if (data.batasPenggunaan) {
+    html += `<div class="modal-note warn"><b>Batas Penggunaan:</b> ${data.batasPenggunaan}</div>`;
+  }
+  if (data.note) {
+    html += `<div class="modal-note">${data.note}</div>`;
+  }
+
+  modalBody.innerHTML = html;
+
+  modalFoot.innerHTML = `
+    <button class="btn btn-solid" data-pilih-modal="${id}" type="button">Minta penawaran</button>
+    <button class="btn btn-outline" data-close-modal type="button">Tutup</button>
+  `;
+
+  modalOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  modalClose.focus();
+}
+
+function closeModal() {
+  modalOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('[data-open]').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    if (btn.closest('.sidebar')) return;
+    e.preventDefault();
+    openModal(btn.dataset.open);
+  });
+});
+
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', (e) => {
+  if (e.target === modalOverlay) closeModal();
+});
+modalFoot.addEventListener('click', (e) => {
+  if (e.target.closest('[data-close-modal]')) closeModal();
+  const pilih = e.target.closest('[data-pilih-modal]');
+  if (pilih) {
+    closeModal();
+    pilihProgram(pilih.dataset.pilihModal);
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
+});
+
+/* ===== PILIH PROGRAM DARI KARTU ===== */
+function pilihProgram(id) {
+  const peta = {
+    'paket-a': 'Paket A — Cyber Security Awareness & Perlindungan Data',
+    'paket-b': 'Paket B — Pemanfaatan AI untuk Produktivitas Kerja',
+    'paket-c': 'Paket C — Instalasi, Terminasi & Troubleshooting Fiber Optic',
+    'paket-d': 'Paket D — Perencanaan, Administrasi Sistem & Jaringan'
+  };
+  const val = peta[id];
+  const sel = document.getElementById('program');
+  if (val && sel) {
+    Array.from(sel.options).forEach(opt => {
+      if (opt.value === val) sel.value = val;
+    });
+  }
+  scrollToId('kontak');
+  setTimeout(() => document.getElementById('nama')?.focus(), 500);
+}
+
+document.querySelectorAll('[data-pilih]').forEach(btn => {
+  btn.addEventListener('click', () => pilihProgram(btn.dataset.pilih));
+});
+
+/* ===== FORM: KIRIM VIA WA / EMAIL ===== */
+const form = document.getElementById('quotationForm');
+const formMsg = document.getElementById('formMsg');
+
+function ambilData() {
+  return {
+    nama: document.getElementById('nama').value.trim(),
+    instansi: document.getElementById('instansi').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    wa: document.getElementById('wa').value.trim(),
+    program: document.getElementById('program').value,
+    pesan: document.getElementById('pesan').value.trim()
+  };
+}
+
+function validasi(d) {
+  if (!d.nama) { document.getElementById('nama').focus(); alert('Nama wajib diisi.'); return false; }
+  if (!d.program) { document.getElementById('program').focus(); alert('Pilih program terlebih dahulu.'); return false; }
+  return true;
+}
+
+function susunTeks(d) {
+  let t = `Halo, saya ${d.nama}`;
+  if (d.instansi) t += ` dari ${d.instansi}`;
+  t += `.\n\nSaya tertarik dengan: ${d.program}.`;
+  if (d.pesan) t += `\n\nPesan: ${d.pesan}`;
+  t += `\n\n`;
+  if (d.email) t += `Email: ${d.email}\n`;
+  if (d.wa) t += `WhatsApp: ${d.wa}\n`;
+  return t;
+}
+
+document.getElementById('kirimWA').addEventListener('click', () => {
+  const d = ambilData();
+  if (!validasi(d)) return;
+  const teks = susunTeks(d);
+  window.open(`https://wa.me/6285179930277?text=${encodeURIComponent(teks)}`, '_blank');
+  formMsg.classList.add('show');
+});
+
+document.getElementById('kirimEmail').addEventListener('click', () => {
+  const d = ambilData();
+  if (!validasi(d)) return;
+  const subject = `Permintaan: ${d.program}`;
+  const body = susunTeks(d);
+  window.location.href = `mailto:astuhariani21@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  formMsg.classList.add('show');
+});
+
+/* ===== TAHUN ===== */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
